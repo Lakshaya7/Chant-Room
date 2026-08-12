@@ -1,4 +1,4 @@
-# Live Match Reaction Room
+# ⚽ Live Match Reaction Room
 
 A minimal Django Channels app for cozy shared match-watch reactions. Rooms are persisted only as six-digit codes; reactions, voice clips, and WebRTC screen-share signaling are broadcast over WebSockets through Redis and are never stored.
 
