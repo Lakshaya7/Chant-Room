@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Match Reaction Room</title>
+    <link rel="stylesheet" href="{% static 'rooms/styles.css' %}">
+  </head>
+  <body>
+    <main class="home-shell">
+      <section class="home-hero">
+        <div class="home-copy">
+          <p class="eyebrow">Live match rooms</p>
+          <h1>Watch together from different couches.</h1>
+          <p>Start a host room for screen share, voice, and synced match reactions, or jump straight in with a six-digit code.</p>
+          <div class="home-preview" aria-hidden="true">
+            <span>👏</span>
+            <span>⚽</span>
+            <span>🔥</span>
+            <span>🎶</span>
+          </div>
+        </div>
+
+        <div class="home-actions-panel">
+          <div class="panel-glow" aria-hidden="true"></div>
+          <form method="post" action="{% url 'create-room' %}" class="start-form">
+            {% csrf_token %}
+            <button type="submit">Start as host</button>
+          </form>
+
+          <form method="post" action="{% url 'join-room' %}" class="join-form">
+            {% csrf_token %}
+            <label for="roomCode">Join with code</label>
+            <div>
+              <input id="roomCode" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required>
+              <button type="submit">Join</button>
+            </div>
+          </form>
+
+          {% if messages %}
+            <div class="message-stack">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

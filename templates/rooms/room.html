@@ -1,0 +1,82 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Room {{ room.code }} | Live Match Reaction Room</title>
+    <link rel="stylesheet" href="{% static 'rooms/styles.css' %}">
+    <script defer src="{% static 'rooms/room.js' %}"></script>
+  </head>
+  <body data-room-code="{{ room.code }}" data-is-host="{{ is_host|yesno:'true,false' }}">
+    <main class="app-shell">
+      <section class="watch-room" aria-live="polite">
+        <div class="top-bar">
+          <div>
+            <span class="live-dot"></span>
+            <span id="connectionStatus">Connecting</span>
+          </div>
+          <strong>{{ room.code }}</strong>
+        </div>
+
+        <div class="couch-scene">
+          <div class="lamp" aria-hidden="true"></div>
+          <div class="tv-glow" aria-hidden="true"></div>
+          <div class="reaction-overlay" id="reactionOverlay" aria-hidden="true"></div>
+          <div class="room-copy">
+            <p class="eyebrow">Watch room</p>
+            <h1>Room {{ room.code }}</h1>
+            <p class="share-line">Keep the match on. Pass this link to the group chat.</p>
+            <div class="room-actions">
+              <button class="copy-link" type="button" id="copyLink">Copy link</button>
+              <a href="{% url 'home' %}">Home</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stream-panel">
+          <div>
+            <p class="panel-kicker">Stream</p>
+            <p id="streamStatus">No screen share yet.</p>
+          </div>
+          {% if is_host %}
+            <button class="stream-toggle" type="button" id="screenShareButton">Share screen</button>
+          {% endif %}
+          <video id="screenVideo" autoplay playsinline controls {% if is_host %}muted{% endif %}></video>
+        </div>
+
+        <div class="voice-panel">
+          <div>
+            <p class="panel-kicker">Voice</p>
+            <p id="voiceStatus">Host has voice closed.</p>
+          </div>
+          {% if is_host %}
+            <button class="voice-toggle" type="button" id="hostMicToggle" aria-pressed="false">Open mics</button>
+          {% endif %}
+          <button class="mic-button" type="button" id="micButton" disabled>Hold to talk</button>
+        </div>
+      </section>
+
+      <section class="reaction-dock" aria-label="Reaction controls">
+        <div class="reaction-section">
+          <p>Match noise</p>
+          <div class="emoji-row">
+            <button type="button" data-reaction="cheer" aria-label="Cheer"><span>👏</span>Cheer</button>
+            <button type="button" data-reaction="boo" aria-label="Boo"><span>👎</span>Boo</button>
+            <button type="button" data-reaction="whistle" aria-label="Referee whistle"><span>📣</span>Whistle</button>
+            <button type="button" data-reaction="chant" aria-label="Team chant"><span>🎶</span>Chant</button>
+          </div>
+        </div>
+        <div class="reaction-section">
+          <p>Emoji taps</p>
+          <div class="emoji-row">
+            <button type="button" data-reaction="goal" aria-label="Goal"><span>⚽</span>Goal</button>
+            <button type="button" data-reaction="laugh" aria-label="Laugh"><span>😂</span>Laugh</button>
+            <button type="button" data-reaction="shock" aria-label="Shock"><span>😮</span>Shock</button>
+            <button type="button" data-reaction="fire" aria-label="Fire"><span>🔥</span>Fire</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
