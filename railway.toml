@@ -2,4 +2,4 @@
 builder = "nixpacks"
 
 [deploy]
-startCommand = "daphne -b 0.0.0.0 -p $PORT chantRoom.asgi:application"
+startCommand = "daphne -b 0.0.0.0 -p $PORT reactionroom.asgi:application"
